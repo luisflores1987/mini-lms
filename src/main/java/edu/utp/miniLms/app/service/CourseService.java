@@ -5,8 +5,8 @@ import edu.utp.miniLms.app.model.jpa.CourseEntity;
 import edu.utp.miniLms.app.repository.CourseRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 @Service
 @RequiredArgsConstructor
@@ -14,11 +14,10 @@ public class CourseService {
 
     private final CourseRepository courseRepository;
 
-    public List<CourseResponse> getAllCourses() {
-        return courseRepository.findAll()
-                .stream()
-                .map(this::toDto)
-                .toList();
+    public Page<CourseResponse> getAllCourses(Pageable pageable) {
+
+        return courseRepository.findAll(pageable)
+                .map(this::toDto);
     }
 
     public CourseResponse getCourse(Long id) {

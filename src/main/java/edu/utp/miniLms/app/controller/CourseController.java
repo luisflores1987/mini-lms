@@ -5,6 +5,8 @@ import edu.utp.miniLms.app.service.CourseService;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
@@ -16,8 +18,8 @@ public class CourseController {
     private final CourseService courseService;
 
     @GetMapping
-    public List<CourseResponse> getAllCourses() {
-        return courseService.getAllCourses();
+    public Page<CourseResponse> getAllCourses(Pageable pageable) {
+        return courseService.getAllCourses(pageable);
     }
 
     @GetMapping("/{id}")
